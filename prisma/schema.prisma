@@ -21,7 +21,8 @@ model User {
   role      Role     @default(USER)
   password  String
   createdAt DateTime @default(now())
-  blogs     Blog[]  
+  blogs     Blog[]
+  isDeleted Boolean @default(false)  
 }
 
 enum Role {

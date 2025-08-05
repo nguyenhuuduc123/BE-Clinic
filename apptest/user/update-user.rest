@@ -1,0 +1,12 @@
+@token = 
+@userId =
+
+PATCH  http://localhost:3000/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "email": "ducnhne@gmail.com",
+  "password": "111111",
+  "name": "Nguyen Duc Nhanh"
+}

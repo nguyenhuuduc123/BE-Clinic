@@ -2,11 +2,15 @@ export function responseSuccess<T>(
   data: T,
   message = 'Success',
   status = 200,
+  page = 1,
+  limit = 10,
 ) {
   return {
     status,
     message,
     data,
+    page,
+    limit
   };
 }
 

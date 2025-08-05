@@ -1,0 +1,6 @@
+@token = 
+@userId =
+
+DELETE http://localhost:3000/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}

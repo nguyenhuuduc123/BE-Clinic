@@ -1,32 +1,69 @@
+import * as bcrypt from 'bcryptjs';
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { responseSuccess } from '../common/response/response.helper';
-
 @Injectable()
 export class UsersService {
   constructor(private prisma: PrismaService) {}
-  async  create(createUserDto: CreateUserDto) {
+  async create(createUserDto: CreateUserDto) {
+
+    const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
+    // update pw hash
+    createUserDto.password = hashedPassword;
     const newUser = await  this.prisma.user.create({
       data : createUserDto,
     });
     return responseSuccess(newUser, 'User created'); 
   }
 
-  findAll() {
-    return `This action returns all users`;
+  async findAll(page: number, limit: number,search? : string) {
+   const skip = (page - 1) * limit;
+    const where = search
+    ? {
+        OR: [
+          { name: { contains: search, mode: 'insensitive' } },
+          { email: { contains: search, mode: 'insensitive' } },
+        ],
+      }
+    : {};
+    const [data, total] = await Promise.all([
+      this.prisma.user.findMany({
+        where,
+        skip,
+        take:  Number(limit),
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.user.count({where}),
+    ]);
+
+    return responseSuccess({users : data,total},'get all user',200,page,limit);
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: number) {
+    const user = await this.prisma.user.findUnique({
+    where: {
+      id: id,
+    },
+  });
+    return responseSuccess(user,'find one user',200);
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  async update(id: number, updateUserDto: UpdateUserDto) {
+    const userUpdate = this.prisma.user.update({
+      where: { id },
+      data: updateUserDto,
+    });
+    return responseSuccess(userUpdate,'update user',200);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: number) {
+    const userDelete = await this.prisma.user.update({
+    where: { id },
+    data: { isDeleted: true },
+  });
+
+    return responseSuccess(userDelete,'delete user',200);
   }
 }

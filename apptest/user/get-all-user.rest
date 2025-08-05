@@ -1,0 +1,5 @@
+@token = 
+
+GET http://localhost:3000/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
