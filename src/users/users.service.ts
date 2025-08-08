@@ -4,18 +4,23 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { responseSuccess } from '../common/response/response.helper';
+import { plainToInstance } from 'class-transformer';
+import { UserDto } from './dto/user.dto';
 @Injectable()
 export class UsersService {
   constructor(private prisma: PrismaService) {}
   async create(createUserDto: CreateUserDto) {
 
     const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
-    // update pw hash
+    
     createUserDto.password = hashedPassword;
     const newUser = await  this.prisma.user.create({
       data : createUserDto,
     });
-    return responseSuccess(newUser, 'User created'); 
+
+    const serializedUser = plainToInstance(UserDto, newUser);
+    
+    return responseSuccess(serializedUser, 'User created'); 
   }
 
   async findAll(page: number, limit: number,search? : string) {
@@ -23,8 +28,8 @@ export class UsersService {
     const where = search
     ? {
         OR: [
-          { name: { contains: search, mode: 'insensitive' } },
-          { email: { contains: search, mode: 'insensitive' } },
+          { name: { contains: search.toLowerCase() } },
+          { email: { contains: search.toLowerCase() } },
         ],
       }
     : {};

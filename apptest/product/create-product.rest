@@ -1,0 +1,20 @@
+
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjQsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjbmhuZUBnbWFpbC5jb20iLCJpYXQiOjE3NTQ0NDg5MzgsImV4cCI6MTc1NDUzNTMzOH0.Szxr3SJoN9rcTbUIhcl58x30i38xfTZFuV0-GlXa0Lg
+
+POST http://localhost:3000/products
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+
+{
+  "name": "Áo Hoodie",
+  "description": "Hoodie mùa đông chất lượng cao",
+  "price": 450,
+  "quantity": 20,
+  "userId": 1,
+  "categoryId": 3,
+  "images": [
+    "https://example.com/image1.jpg",
+    "https://example.com/image2.jpg"
+  ]
+}
