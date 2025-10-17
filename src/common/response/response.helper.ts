@@ -4,13 +4,15 @@ export function responseSuccess<T>(
   status = 200,
   page = 1,
   limit = 10,
+  totalPages?: number,
 ) {
   return {
     status,
     message,
     data,
     page,
-    limit
+    limit,
+    totalPages,
   };
 }
 

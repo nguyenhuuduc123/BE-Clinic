@@ -25,7 +25,7 @@ export class CloudinaryService {
       }),
   );
 
-  return Promise.all(uploadPromises); // ✅ luôn trả về string[]
+  return Promise.all(uploadPromises); 
   }
     
   async deleteImage(publicId: string): Promise<DeleteApiResponse> {

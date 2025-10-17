@@ -4,6 +4,8 @@ import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto } from './dto/login.dto';
 import { LOGGER } from 'src/utils/logger';
+import { SignupDto } from './dto/signup.dto';
+import { responseError } from 'src/common/response/response.helper';
 
 @Injectable()
 export class AuthService {
@@ -38,4 +40,41 @@ export class AuthService {
       refresh_token: this.jwtService.sign(payload, { expiresIn: '7d' }),
     };
   }
+
+
+  async signup(dto: SignupDto) {
+     const { email, password, name, phone, gender } = dto;
+
+    const existingUser = await this.prisma.user.findUnique({ where: { email } });
+    if (existingUser) {
+      throw  responseError('Email đã tồn tại');
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await this.prisma.user.create({
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+        phone,
+        gender,
+      },
+    });
+
+    const { password: _, ...result } = user;
+
+    const payload = {
+      sub: user.id,
+      role: user.role,
+      email: user.email,
+    };
+    LOGGER.info(`User ${user.email} signup successfully`);
+    return {
+      access_token: this.jwtService.sign(payload, { expiresIn: '1d' }),
+      refresh_token: this.jwtService.sign(payload, { expiresIn: '7d' }),
+      user: result,
+    };
+  }
+
 }

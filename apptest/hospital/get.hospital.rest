@@ -1,0 +1,6 @@
+### 🏥 Create Hospital
+
+@admin_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjQGV4YW1wbGUuY29tIiwiaWF0IjoxNzYwNjgyOTI4LCJleHAiOjE3NjA3NjkzMjh9.PMAXIvTvikj6PxUn_Of5pvWH4B6gQp6qhW8D3QthHfs
+GET http://localhost:3000/hospital
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}

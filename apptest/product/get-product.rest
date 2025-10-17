@@ -1,6 +1,0 @@
-
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjQsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjbmhuZUBnbWFpbC5jb20iLCJpYXQiOjE3NTQ0NjExNzIsImV4cCI6MTc1NDU0NzU3Mn0.BfNApNhymud9W-7v_FqyDU4af3Mq-wOGOFWKJ4wIn0w
-
-GET http://localhost:3000/products
-Content-Type: application/json
-Authorization: Bearer {{accessToken}}

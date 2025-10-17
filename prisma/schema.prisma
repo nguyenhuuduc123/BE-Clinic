@@ -1,122 +1,232 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// ----------------------------
+// Prisma schema for Clinic Booking System
+// Database: MySQL
+// ----------------------------
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
-
+// ----------------------------
+// USER TABLE (patient, doctor, admin)
+// ----------------------------
 model User {
-  id        Int     @id @default(autoincrement())
-  name      String
-  email     String  @unique
-  role      Role     @default(USER)
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
-  blogs     Blog[]
-  products   Product[]
-  orders     Order[]
-  reviews    Review[]
-  isDeleted Boolean @default(false)  
+  id          Int           @id @default(autoincrement())
+  name        String
+  email       String        @unique
+  password    String
+  role        Role          @default(PATIENT)
+  phone       String? 
+  gender      Gender?
+  dob         DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  // Relations
+  doctor      Doctor?
+  appointments Appointment[] @relation("PatientAppointments")
+
+  AuditLog AuditLog[]
 }
 
-enum Role {
-  ADMIN
-  USER
+// ----------------------------
+// DOCTOR TABLE
+// ----------------------------
+model Doctor {
+  id               Int           @id
+  user             User          @relation(fields: [id], references: [id])
+  specialtyId      Int
+  experienceYears  Int?
+  description      String?
+  consultationFee  Decimal?      @db.Decimal(10,2)
+  workingClinic    String?
+  clinicId         Int?
+
+  // Relations
+  specialty        Specialty     @relation(fields: [specialtyId], references: [id])
+  schedules        Schedule[]
+  appointments     Appointment[] @relation("DoctorAppointments")
+  clinic           Clinic?       @relation(fields: [clinicId], references: [id])
+
+  Prescription Prescription[]
+
+  Hospital Hospital[]
 }
 
-model Blog {
-  id        Int     @id @default(autoincrement())
-  title     String
-  content   String?
-  createdAt DateTime @default(now())
-  userId    Int     
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model Category {
-  id         Int       @id @default(autoincrement())
-  name       String    @unique
-
-  products   Product[]
-}
-
-model Product {
+// ----------------------------
+// SPECIALTY TABLE
+// ----------------------------
+model Specialty {
   id          Int       @id @default(autoincrement())
   name        String
   description String?
-  price       Float
-  quantity    Int       @default(0)
+  doctors     Doctor[]
+}
+
+// ----------------------------
+// CLINIC TABLE
+// ----------------------------
+model Clinic {
+  id          Int       @id @default(autoincrement())
+  name        String
+  address     String
+  phone       String?
+  description String?
   createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
 
-  userId      Int
-  categoryId  Int
-
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  category    Category  @relation(fields: [categoryId], references: [id])
-  images      Image[]
-  orderItems  OrderItem[]
-
-  reviews    Review[]
+  doctors     Doctor[]
 }
 
-model Image {
-  id         Int       @id @default(autoincrement())
-  url        String
-  productId  Int
+// ----------------------------
+// SCHEDULE TABLE
+// ----------------------------
+model Schedule {
+  id           Int        @id @default(autoincrement())
+  doctorId     Int
+  date         DateTime
+  startTime    DateTime
+  endTime      DateTime
+  maxPatients  Int?
 
-  product    Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  doctor       Doctor     @relation(fields: [doctorId], references: [id])
+  appointments Appointment[]
 }
 
-model Order {
-  id         Int       @id @default(autoincrement())
-  userId     Int
-  createdAt  DateTime  @default(now())
+// ----------------------------
+// APPOINTMENT TABLE
+// ----------------------------
+model Appointment {
+  id               Int          @id @default(autoincrement())
+  patientId        Int
+  doctorId         Int
+  scheduleId       Int
+  appointmentTime  DateTime
+  status           AppointmentStatus @default(PENDING)
+  note             String?
+  paymentStatus    PaymentStatus     @default(UNPAID)
+  createdAt        DateTime          @default(now())
 
-  user       User      @relation(fields: [userId], references: [id])
-  payment    Payment?
-  items      OrderItem[]
+  // Relations
+  patient          User         @relation("PatientAppointments", fields: [patientId], references: [id])
+  doctor           Doctor       @relation("DoctorAppointments", fields: [doctorId], references: [id])
+  schedule         Schedule     @relation(fields: [scheduleId], references: [id])
+  payment          Payment?
+
+  Prescription Prescription[]
 }
 
-model OrderItem {
-  id         Int       @id @default(autoincrement())
-  orderId    Int
-  productId  Int
-  quantity   Int
-  price      Float
-
-  order      Order     @relation(fields: [orderId], references: [id])
-  product    Product   @relation(fields: [productId], references: [id])
-}
-
+// ----------------------------
+// PAYMENT TABLE
+// ----------------------------
 model Payment {
-  id         Int      @id @default(autoincrement())
-  orderId    Int      @unique
-  method     String
-  status     String   // pending, success, failed
-  paidAt     DateTime?
+  id             Int             @id @default(autoincrement())
+  appointmentId  Int             @unique
+  method         PaymentMethod
+  amount         Decimal         @db.Decimal(10,2)
+  transactionId  String?
+  status         PaymentStatus   @default(PENDING)
+  createdAt      DateTime        @default(now())
 
-  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  appointment    Appointment     @relation(fields: [appointmentId], references: [id])
 }
 
-model Review {
-  id         Int      @id @default(autoincrement())
-  userId     Int
-  productId  Int
-  rating     Int      // 1–5
-  comment    String?
-  createdAt  DateTime @default(now())
+// ----------------------------
+// ENUMS
+// ----------------------------
+model Department {
+  id          Int        @id @default(autoincrement())
+  name        String     // Tên khoa, VD: Nội tổng quát, Nhi, Tai mũi họng
+  description String?
+  hospitalId  Int
+  hospital    Hospital   @relation(fields: [hospitalId], references: [id])
 
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+
+
+model Hospital {
+  id            Int       @id @default(autoincrement())
+  name          String    // Tên bệnh viện / phòng khám
+  address       String    // Địa chỉ
+  phone         String?   // Số điện thoại
+  email         String?   // Email liên hệ
+  description   String?   // Mô tả ngắn về bệnh viện
+  website       String?   // Trang web nếu có
+  openTime      DateTime?   // Giờ mở cửa (VD: 08:00)
+  closeTime     DateTime?   // Giờ đóng cửa (VD: 17:00)
+  isActive      Boolean   @default(true) // Còn hoạt động hay không
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Quan hệ với bác sĩ, phòng khám con, lịch hẹn, ...
+  doctors       Doctor[]
+  departments   Department[]
+}
+
+
+
+
+
+
+
+model Prescription {
+  id            Int          @id @default(autoincrement())
+  appointment   Appointment  @relation(fields: [appointmentId], references: [id])
+  appointmentId Int
+  doctor        Doctor       @relation(fields: [doctorId], references: [id])
+  doctorId      Int
+  medicineList  String       
+  notes         String?
+  createdAt     DateTime     @default(now())
+}
+
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    Int?
+  action    String
+  entity    String
+  entityId  Int?
+  timestamp DateTime @default(now())
+}
+
+
+enum Role {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  PENDING
+  FAILED
+}
+
+enum PaymentMethod {
+  MOMO
+  CASH
+  BANK_TRANSFER
 }
