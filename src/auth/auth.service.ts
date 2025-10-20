@@ -77,4 +77,35 @@ export class AuthService {
     };
   }
 
+  async googleLogin(req) {
+    if (!req.user) {
+      return 'No user from google';
+    }
+
+    // Kiểm tra user đã tồn tại chưa
+    let user = await this.prisma.user.findUnique({
+      where: { email: req.user.email },
+    });
+
+    if (!user) {
+      // user = await this.prisma.user.create({
+      //   data: {
+      //     name: `${req.user.firstName} ${req.user.lastName}`,
+      //     email: req.user.email
+      //     // avatar: req.user.picture,
+      //     // provider: 'GOOGLE',
+      //   },
+      // });
+    }
+
+    const payload = { email: user.email, sub: user.id };
+    const token = this.jwtService.sign(payload);
+
+    return {
+      message: 'Login successful',
+      access_token: token,
+      user,
+    };
+  }
+
 }

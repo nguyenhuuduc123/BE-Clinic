@@ -7,13 +7,14 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
 import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { HospitalModule } from './hospital/hospital.module';
+import { ClinicModule } from './clinic/clinic.module';
 
 
 @Module({
   imports: [ConfigModule.forRoot({
       isGlobal: true, 
   }),
-     UsersModule, PrismaModule, AuthModule, CloudinaryModule, HospitalModule],
+     UsersModule, PrismaModule, AuthModule, CloudinaryModule, HospitalModule, ClinicModule],
   controllers: [AppController],
   providers: [AppService],
 })

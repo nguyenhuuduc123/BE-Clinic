@@ -1,0 +1,18 @@
+### 🏥 Create Hospital
+
+@admin_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjY2Njbmd1eWVuQGdtYWlsLmNvbSIsImlhdCI6MTc2MDY4ODMyNywiZXhwIjoxNzYwNzc0NzI3fQ.GWvJDCYRC1sFUoCo7mc9vPPoAWg5P3UwK5-PibUQLbE
+PATCH  http://localhost:3000/hospital/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Bệnh viện Trung Ương 1",
+  "address": "123 Nguyễn Trãi, Hà Nội 1",
+  "phone": "024-1234-5677",
+  "email": "info1benh@vientrunguong.vn",
+  "description": "Bệnh viện đa khoa trung ương, phục vụ 23/7.",
+  "website": "https://benhvientrunguong.vn1",
+  "openTime": "2025-01-01T08:00:00.000Z",
+  "closeTime": "2025-01-01T17:00:00.000Z",
+  "isActive": false
+}

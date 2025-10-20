@@ -1,5 +1,6 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from "@nestjs/common";
 import { Request, Response } from 'express';
+import { totalmem } from "os";
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
@@ -28,8 +29,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
       status,
       message,
       data: null,
-      page: 1,
-      limit: 10,
+      page: null,
+      limit: null,
+      totalPages: null,
     });
   }
 }

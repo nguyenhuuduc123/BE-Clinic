@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsBoolean, IsDateString } from 'class-validator';
+import { IsString, IsOptional, IsBoolean, IsDateString, IsEmail } from 'class-validator';
 
 export class CreateHospitalDto {
   @IsString()
@@ -13,6 +13,7 @@ export class CreateHospitalDto {
 
   @IsOptional()
   @IsString()
+  @IsEmail()
   email?: string;
 
   @IsOptional()

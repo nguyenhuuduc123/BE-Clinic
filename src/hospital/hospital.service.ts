@@ -42,8 +42,12 @@ export class HospitalService {
     return `This action returns a #${id} hospital`;
   }
 
-  update(id: number, updateHospitalDto: UpdateHospitalDto) {
-    return `This action updates a #${id} hospital`;
+ async update(id: number, updateHospitalDto: UpdateHospitalDto) {
+    const dataRes = await this.prisma.hospital.update({
+      where: { id },
+      data: updateHospitalDto,
+    });
+    return responseSuccess(dataRes);
   }
 
   remove(id: number) {
