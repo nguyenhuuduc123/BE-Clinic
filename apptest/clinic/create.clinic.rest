@@ -1,0 +1,14 @@
+### 🏥 Create Hospital
+
+@admin_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjY2Njbmd1eWVuQGdtYWlsLmNvbSIsImlhdCI6MTc2MDkzNTQ5MSwiZXhwIjoxNzYxMDIxODkxfQ.YPXScufuSmilAtUnmrZdtxA3QVhcoPv_YXDqqyU05Pc
+POST http://localhost:3000/api/clinic?id=1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Phòng khám Nội tổng hợp Bình Minh",
+  "address": "12 Lý Thường Kiệt, Hà Nội",
+  "phone": "02838632644",
+  "description": "Phòng khám hiện đại, chuyên cung cấp dịch vụ khám tổng quát và chuyên khoa.",
+  "clinicId" : 1
+}

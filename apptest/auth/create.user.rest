@@ -1,0 +1,27 @@
+
+POST http://localhost:3000/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Le Anh Khoa",
+  "email": "khoa.le@example.com",
+  "password": "strongpass999",
+  "phone": "0911222333",
+  "gender": "OTHER"
+}
+
+
+# {
+#   "name": "Tran Thi Mai",
+#   "email": "mai.tran@example.com",
+#   "password": "matkhau123",
+#   "gender": "FEMALE"
+# }
+
+# {
+#   "name": "Nguyen Van Duc",
+#   "email": "duc.nguyen@example.com",
+#   "password": "12345678",
+#   "phone": "0909123456",
+#   "gender": "MALE"
+# }

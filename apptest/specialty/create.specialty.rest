@@ -1,0 +1,9 @@
+@admin_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjY2Njbmd1eWVuQGdtYWlsLmNvbSIsImlhdCI6MTc2MDkzNDE3OCwiZXhwIjoxNzYxMDIwNTc4fQ.N7VdHFKvf2UgeejFuyB-buOPJebdP_Jl5LTFiR0chSo
+POST http://localhost:3000/specialties
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Cơ Xương Khớp",
+  "description": "Chuyên điều trị các bệnh lý liên quan đến xương, khớp và cơ bắp"
+}

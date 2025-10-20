@@ -1,0 +1,4 @@
+@admin_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjY2Njbmd1eWVuQGdtYWlsLmNvbSIsImlhdCI6MTc2MDkzNTI1NywiZXhwIjoxNzYxMDIxNjU3fQ.Dyh1oSPoKIaVcK-Dqi6wWPii_azTSw6nB4memFysNs0
+GET http://localhost:3000/api/doctors
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}

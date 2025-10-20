@@ -1,0 +1,12 @@
+@admin_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiZHVjY2Njbmd1eWVuQGdtYWlsLmNvbSIsImlhdCI6MTc2MDkzNTAzNCwiZXhwIjoxNzYxMDIxNDM0fQ.uCqPiMu9zNwR1WlDIwkdZmbCLBClELA3vPYMXDSEKxY
+POST http://localhost:3000/api/doctors
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "id": 2,
+  "specialtyId": 5,
+  "experienceYears": 3,
+  "description": "Bác sĩ chuyên về tai mũi họng.",
+  "consultationFee": 150000
+}
